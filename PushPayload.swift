@@ -6,6 +6,7 @@
 //
 
 struct PushPayload: Codable {
+    let deviceId: String
     let title: String
     let body: String
 }
