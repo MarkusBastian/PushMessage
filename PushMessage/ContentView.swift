@@ -9,7 +9,7 @@ import SwiftUI
 import Observation
 
 struct ContentView: View {
-    @State private var deviceToken: String = "ac2c3d35b8eb471fc3f5f5603e3955d998468a073bc67846f283e91485810057"
+    @State private var deviceId: String = UIDevice.current.identifierForVendor?.uuidString
     @State private var errorMessage: String?
     @State private var successMessage: String?
     @Bindable private var pushService = PushService.shared
@@ -18,9 +18,7 @@ struct ContentView: View {
         NavigationStack {
             Form {
                 Section("Gerät") {
-                    TextField("Device Token", text: $deviceToken)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                    Text(deviceId)
                         .font(.footnote.monospaced())
                 }
                 Section("Nachricht") {
@@ -62,7 +60,7 @@ struct ContentView: View {
         successMessage = nil
         do {
             try await pushService.sendPush(
-                to: deviceToken.trimmingCharacters(in: .whitespacesAndNewlines),
+                from: deviceId),
                 title: pushService.titleText,
                 body: pushService.bodyText
             )
