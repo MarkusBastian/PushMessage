@@ -30,10 +30,10 @@ final class PushService {
         return "Basic \(base64)"
     }
 
-    func sendPush(to deviceToken: String, title: String, body: String) async throws {
+    func sendPush(from: String, title: String, body: String) async throws {
         guard let url = URL(string: debugUrl) else { throw PushServiceError.invalidURL }
 
-        let payload = PushPayload(title: title, body: body)
+        let payload = PushPayload(deviceId: from, title: title, body: body)
         let data = try JSONEncoder().encode(payload)
 
         var request = URLRequest(url: url)
