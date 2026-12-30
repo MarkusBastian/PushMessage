@@ -9,7 +9,6 @@ import SwiftUI
 import Observation
 
 struct ContentView: View {
-    @State private var deviceId: String = UIDevice.current.identifierForVendor?.uuidString
     @State private var errorMessage: String?
     @State private var successMessage: String?
     @Bindable private var pushService = PushService.shared
@@ -17,21 +16,22 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Gerät") {
-                    Text(deviceId)
-                        .font(.footnote.monospaced())
+                Section("Dieses Gerät") {
+                    Text(pushService.iPhoneName)
+                        .foregroundStyle(.orange)
                 }
                 Section("Nachricht") {
                     TextField("Titel", text: $pushService.titleText)
+                        .foregroundStyle(.blue)
                     TextField("Text", text: $pushService.bodyText, axis: .vertical)
-                        .lineLimit(2...5)
+                        .lineLimit(2...15)
                 }
-                if let msg = successMessage {
+                if let msg = successMessage ?? pushService.successMessage {
                     Section {
                         Text(msg).foregroundStyle(.green)
                     }
                 }
-                if let err = errorMessage ?? pushService.lastResultMessage {
+                if let err = errorMessage ?? pushService.errorMessage {
                     Section {
                         Text(err).foregroundStyle(.red)
                     }
@@ -48,7 +48,10 @@ struct ContentView: View {
                             Text("Nachricht senden")
                         }
                     }
+                    .buttonStyle(.glassProminent)
                     .disabled(pushService.isSending)
+                    Toggle("Alarm", isOn: $pushService.playSound)
+                        .disabled(pushService.isSending)
                 }
             }
             .navigationTitle("Push Nachricht")
@@ -59,14 +62,11 @@ struct ContentView: View {
         errorMessage = nil
         successMessage = nil
         do {
-            try await pushService.sendPush(
-                from: deviceId),
-                title: pushService.titleText,
-                body: pushService.bodyText
-            )
-            successMessage = pushService.lastResultMessage ?? "Gesendet"
+            try await pushService.sendPush(title: pushService.titleText, body: pushService.bodyText)
+            successMessage = pushService.successMessage ?? "Gesendet"
+            errorMessage = nil
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            errorMessage = pushService.successMessage ?? (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         }
     }
 

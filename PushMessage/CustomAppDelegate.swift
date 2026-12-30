@@ -22,14 +22,14 @@ class CustomAppDelegate: NSObject, UIApplicationDelegate {
         return true
     }
     
-    func application(_ application: UIApplication,
-                       didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        // Once the device is registered for push notifications Apple will send the token to our app and it will be available here.
-        // This is also where we will forward the token to our push server
-        // If you want to see a string version of your token, you can use the following code to print it out
-        let stringifiedToken = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
-        print("stringifiedToken:", stringifiedToken)
-    }
+//    func application(_ application: UIApplication,
+//                       didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+//        // Once the device is registered for push notifications Apple will send the token to our app and it will be available here.
+//        // This is also where we will forward the token to our push server
+//        // If you want to see a string version of your token, you can use the following code to print it out
+//        let stringifiedToken = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
+//        print("stringifiedToken:", stringifiedToken)
+//    }
     
     func registerForPushNotifications() {
         UNUserNotificationCenter.current().delegate = self
