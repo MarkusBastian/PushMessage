@@ -60,7 +60,7 @@ final class PushService {
     // Helper function to perform HTTP requests without expecting a response body.
     // Method and headers are configurable for flexible usage.
     private func performRaspiRequestWithoutResponse(endpoint: String, method: String = "POST", requestBody: Data? = nil, headers: [String: String]? = nil) async throws {
-        guard let url = URL(string: debugUrl + endpoint) else {
+        guard let url = URL(string: connectUrl + endpoint) else {
             throw URLError(.badURL)
         }
         var request = URLRequest(url: url)
